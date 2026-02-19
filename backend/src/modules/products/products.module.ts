@@ -1,0 +1,12 @@
+﻿import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { Product } from './entities/product.entity';
+import { User } from '../users/entities/user.entity';
+import { ProductsController } from './products.controller';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([Product, User])],
+  controllers: [ProductsController],
+  exports: [TypeOrmModule],
+})
+export class ProductsModule {}
